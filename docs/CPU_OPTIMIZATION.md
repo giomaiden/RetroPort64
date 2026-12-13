@@ -154,7 +154,52 @@ The NR60M experimental baseline reported the following high-complexity processin
 |---|---:|
 | Native CPU execution | 10.00 ms |
 | Graphics preparation | 14.95 ms |
-| Other measured overhead | Approximately 3.89 ms |
+| Calculated residual (not separately measured) | Approximately 3.89 ms |
 | Total frame processing | 28.84 ms |
 
-The remaining overhead is calculated as the difference between the reported
+The residual of 3.89 ms is calculated by subtracting the two reported processing categories from the total. It is not a separately measured component. This calculation assumes that the reported categories are additive and non-overlapping; the original instrumentation must be checked to verify that assumption.
+
+The reported measurements suggest that graphics preparation is also a major candidate for optimization.
+
+## 11. Real-Time Performance Target
+
+A sustained 60 FPS workload implies a nominal frame budget of approximately 16.67 ms. Reaching that budget from the reported 28.84 ms would require a reduction of approximately 12.17 ms (42.2%), assuming equivalent workload and measurement definitions.
+
+The research prioritizes native execution efficiency, graphics preparation, cache utilization, memory operations and preservation of audiovisual timing.
+
+## 12. Regression Prevention
+
+Experimental optimizations should be compared with an established development baseline using equivalent workloads. Acceptance criteria include successful compilation, stable execution, measured performance, acceptable memory consumption and no detected regressions in tested workloads.
+
+Experiments that fail the criteria should remain separate from accepted baselines.
+
+## 13. AI-Assisted CPU Research
+
+Artificial intelligence supports performance log interpretation, optimization hypotheses, diagnostic tool development, experimental implementation and documentation. AI-assisted contributions require human evaluation, compilation, testing and provenance review.
+
+## 14. Future Research
+
+- Improve validated native execution coverage.
+- Investigate costly execution paths and dispatch overhead.
+- Develop independent synthetic benchmarks.
+- Improve automated regression testing.
+- Validate performance on physical hardware.
+- Reduce compatibility layer dependency where feasible.
+
+The reported experimental measurements have not been independently reproduced. Original benchmark reports, workloads and instrumentation definitions must be reviewed before definitive public performance claims are made.
+
+## 15. Publication Scope
+
+This document contains independently written technical explanations and reported research observations. No commercial binaries, proprietary source code, disassembled instructions or recompiled commercial software code are distributed.
+
+All contributions must comply with the [Publication and Intellectual Property Policy](../PUBLICATION_POLICY.md).
+
+---
+
+**Project:** RetroPort64
+
+**Maintainer:** Giovane Benetti
+
+**Document version:** 1.0.1
+
+**Last updated:** December 13, 2026
