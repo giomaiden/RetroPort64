@@ -1,0 +1,213 @@
+# RetroPort64 — System Architecture
+
+[Back to Project Overview](../README.md) | [Development History](DEVELOPMENT_HISTORY.md)
+
+## 1. Architecture Overview
+
+RetroPort64 investigates software execution and performance optimization across legacy computing architectures.
+
+The research combines static recompilation, native execution, compatibility mechanisms, hardware-assisted graphics processing, memory management and performance telemetry.
+
+The primary objective is to reduce computational overhead while maintaining execution consistency within strict hardware constraints.
+
+This document describes the conceptual research architecture rather than a complete implementation specification.
+
+## 2. High-Level Architecture
+
+```mermaid
+flowchart TD
+    A[Static Recompilation Research] --> B[Native Runtime]
+    B --> C[Execution Control]
+    B --> D[Compatibility Layer]
+    C --> E[Memory Management]
+    D --> E
+    E --> F[Graphics Pipeline]
+    E --> G[Audio Pipeline]
+    E --> H[Performance Telemetry]
+    F --> I[Performance Validation]
+    G --> I
+    H --> I
+```
+
+## 3. Static Recompilation
+
+Static recompilation research investigates the translation of instructions between different processor architectures.
+
+Research objectives include:
+
+- Reducing instruction interpretation overhead.
+- Increasing native execution coverage.
+- Preserving processor state consistency.
+- Identifying frequently executed routines.
+- Reducing execution dispatch overhead.
+- Improving native function efficiency.
+
+The target execution architecture is MIPS.
+
+Commercial translated code is outside the publication scope of this repository.
+
+## 4. Native Execution Runtime
+
+The native runtime research focuses on efficient execution of translated or independently implemented software routines.
+
+Key research areas:
+
+- CPU register management.
+- Instruction execution efficiency.
+- Function dispatch.
+- Memory access optimization.
+- Execution state preservation.
+- Timing consistency.
+- Native execution coverage.
+
+Performance measurements guide the selection of optimization candidates.
+
+## 5. Compatibility Layer
+
+A compatibility mechanism supports experimental execution paths that are not yet covered by native routines.
+
+Research priorities include:
+
+- Reducing fallback frequency.
+- Measuring native execution coverage.
+- Identifying unsupported execution paths.
+- Preserving behavioral consistency.
+- Detecting unexpected execution differences.
+
+The long-term objective is to minimize dependence on instruction interpretation wherever technically feasible.
+
+Complete removal of the compatibility layer has not yet been established.
+
+## 6. Graphics Architecture
+
+The graphics research investigates the use of native hardware capabilities to reduce CPU workload.
+
+The conceptual graphics pipeline includes:
+
+1. Graphics state preparation.
+2. Visibility and resource evaluation.
+3. Graphics cache lookup.
+4. Texture preparation.
+5. Rendering command preparation.
+6. Hardware-assisted rendering.
+7. Frame presentation.
+
+Research priorities:
+
+- Reducing per-frame graphics preparation overhead.
+- Improving persistent texture cache utilization.
+- Minimizing redundant memory transfers.
+- Reducing CPU involvement in graphics operations.
+- Improving sprite processing efficiency.
+- Maintaining consistent frame presentation.
+
+### Hardware-Assisted Processing
+
+Research explores specialized processing units for graphics-related workloads, including geometry processing, texture operations and rasterization.
+
+The objective is to distribute workloads according to hardware capabilities rather than relying exclusively on the general-purpose CPU.
+
+## 7. Memory Architecture
+
+Legacy hardware imposes strict memory limitations.
+
+The research evaluates:
+
+- Static memory footprint.
+- Runtime memory allocation.
+- Persistent caches.
+- Graphics buffers.
+- Resource lifetime management.
+- Memory transfer overhead.
+- Cache hit and miss behavior.
+
+### Current Experimental Configuration
+
+| Parameter | Configuration |
+|---|---:|
+| Target memory | 8 MiB |
+| Persistent graphics cache | 256 KiB |
+| Graphics tile storage | 1 MiB |
+| Rendering configuration | Full-frame |
+
+These values describe the reported NR60M experimental baseline.
+
+They are not a universal hardware requirement or a complete memory allocation map.
+
+## 8. Audio Architecture
+
+Audio research focuses on reducing computational overhead while preserving playback timing and audiovisual synchronization.
+
+Research areas include:
+
+- Audio resource management.
+- Playback scheduling.
+- Sound event processing.
+- Audio buffering.
+- Memory and storage optimization.
+- Synchronization between audio and visual execution.
+
+A manually accepted experimental audio configuration is preserved as a reference during subsequent CPU and graphics optimization.
+
+## 9. Execution Timing
+
+Execution timing is treated as a critical system requirement.
+
+The research distinguishes between:
+
+- Logic execution throughput.
+- Actual video frame throughput.
+- Audio playback timing.
+- Frame preparation time.
+- Native CPU execution time.
+- Graphics processing time.
+
+Increased CPU throughput does not necessarily produce an equivalent increase in displayed frames.
+
+Optimization experiments must therefore evaluate system timing as a whole.
+
+## 10. Performance Telemetry
+
+The research uses diagnostic tools and benchmark workloads to investigate computational bottlenecks.
+
+Relevant metrics include:
+
+- Logic frames per second.
+- Video frames per second.
+- CPU processing time.
+- Graphics preparation time.
+- Cache efficiency.
+- Memory footprint.
+- Frame processing duration.
+- Execution coverage.
+- Regression indicators.
+
+Diagnostic results support evidence-based engineering decisions.
+
+## 11. AI-Assisted Engineering
+
+Artificial intelligence supports selected development activities, including:
+
+- Technical investigation.
+- Experimental implementation.
+- Diagnostic tool development.
+- Code review assistance.
+- Performance hypothesis generation.
+- Benchmark interpretation.
+- Technical documentation.
+
+AI-generated proposals are treated as experimental contributions requiring compilation, testing and validation.
+
+Human evaluation remains responsible for selecting development baselines and approving research results.
+
+## 12. Development and Validation Cycle
+
+```mermaid
+flowchart TD
+    A[Identify Bottleneck] --> B[Collect Baseline Metrics]
+    B --> C[Formulate Optimization Hypothesis]
+    C --> D[Implement Experimental Change]
+    D --> E[Compile and Test]
+    E --> F[Compare Benchmark Results]
+    F --> G{Acceptance Criteria Met?}
+    G -->|Yes| H[Preserve Validated
