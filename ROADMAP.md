@@ -94,17 +94,24 @@ The research prioritizes sustained video rendering throughput under computationa
 | 55 FPS | 18.18 ms | Target |
 | 60 FPS | 16.67 ms | Long-term target |
 
-### Current Experimental Reference
+### Current Experimental Reference — December 13, 2026
 
-NR60M reported the following preliminary measurements:
+NR60P FOURWAY reported 53.460 general video FPS, 37.726 late-demo FPS and 26.507 ms per late-demo frame. All 4,800 frames were rendered in Ares. The precise research target cadence is approximately 59.19 FPS (16.90 ms per frame); the table above uses rounded milestones.
 
-- Overall video throughput: 52.2 FPS.
-- High-complexity video throughput: 34.6 FPS.
-- High-complexity frame processing time: 28.84 ms.
+NR61A DIRECT VRAM is an unaccepted experiment: no meaningful speedup, unresolved final graphics-state hash discrepancy, and a benchmark display issue also present in NR60P. Preserve the reference and prioritize evidence-driven changes.
 
-The primary optimization objective is sustained performance during high-complexity workloads rather than isolated peak performance.
+### Immediate next milestones — NR61 native graphics research
 
-These measurements remain subject to verification against original benchmark reports.
+- [ ] Restore reliable on-screen benchmark reporting and verify cache-coherent telemetry.
+- [ ] Profile manually controlled gameplay separately from the deterministic late demo.
+- [ ] Identify expensive complete graphics preparation routines and redundant state decoding.
+- [ ] Prototype persistent native sprite descriptors and change tracking.
+- [ ] Evaluate batched RSP preparation and RDP command generation.
+- [ ] Measure parallel hardware utilization and memory costs.
+- [ ] Preserve full-frame rendering and previously accepted audio behavior, without introducing additional pacing in the performance-test path.
+- [ ] Validate each candidate against the reference before acceptance.
+
+These are planned experiments, not implemented features. Physical hardware validation is pending.
 
 ## 6. Phase 4 — Physical Hardware Validation
 
@@ -235,6 +242,6 @@ No completion dates or performance guarantees are established.
 
 **Maintainer:** Giovane Benetti
 
-**Document version:** 1.0
+**Document version:** 1.1
 
 **Last updated:** December 13, 2026

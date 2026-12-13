@@ -148,24 +148,21 @@ The results must therefore be interpreted as descriptive measurements rather tha
 
 ## 10. CPU and Graphics Workload Analysis
 
-The NR60M experimental baseline reported the following high-complexity processing measurements:
-
-| Component | Processing Time |
+| NR60P late-demo component | Processing time |
 |---|---:|
-| Native CPU execution | 10.00 ms |
-| Graphics preparation | 14.95 ms |
-| Calculated residual (not separately measured) | Approximately 3.89 ms |
-| Total frame processing | 28.84 ms |
+| Total CPU | 12.1526 ms |
+| Native CPU execution (within CPU total) | 10.0197 ms |
+| Interpreter (within CPU total) | 0.7832 ms |
+| Graphics preparation | 12.70146 ms |
+| Total frame processing | 26.5068 ms |
 
-The residual of 3.89 ms is calculated by subtracting the two reported processing categories from the total. It is not a separately measured component. This calculation assumes that the reported categories are additive and non-overlapping; the original instrumentation must be checked to verify that assumption.
+Native CPU and graphics preparation account for approximately 85.7% of frame time if their timing categories are non-overlapping. The interpreter accounts for about 3.0%. A simplified calculation removing the entire measured interpreter cost alone gives approximately 38.87 FPS; this is not a predicted result and does not account for interactions or replacement cost.
 
-The reported measurements suggest that graphics preparation is also a major candidate for optimization.
+NR61A's selected direct memory-write bypass produced 10.0970 ms native CPU time and 37.687 late-demo FPS versus 10.0197 ms and 37.726 FPS in NR60P. It remains unaccepted. Prioritize expensive whole routines and graphics preparation rather than assuming each isolated compatibility operation is a bottleneck.
 
 ## 11. Real-Time Performance Target
 
-A sustained 60 FPS workload implies a nominal frame budget of approximately 16.67 ms. Reaching that budget from the reported 28.84 ms would require a reduction of approximately 12.17 ms (42.2%), assuming equivalent workload and measurement definitions.
-
-The research prioritizes native execution efficiency, graphics preparation, cache utilization, memory operations and preservation of audiovisual timing.
+The current target cadence is approximately 59.19 FPS (16.90 ms per frame). From the NR60P late-demo result of 26.5068 ms, approximately 9.61 ms must be removed (36.3%), assuming an equivalent workload. This is a theoretical budget, not a guaranteed speedup. Measurements are from Ares, with physical hardware and manually controlled gameplay validation pending.
 
 ## 12. Regression Prevention
 
@@ -200,6 +197,6 @@ All contributions must comply with the [Publication and Intellectual Property Po
 
 **Maintainer:** Giovane Benetti
 
-**Document version:** 1.0.1
+**Document version:** 1.1
 
 **Last updated:** December 13, 2026

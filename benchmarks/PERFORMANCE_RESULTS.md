@@ -117,6 +117,40 @@ The difference between logic and video throughput demonstrates the importance of
 | Graphics tile storage | 1 MiB |
 | Rendering mode | Full-frame |
 
+### 7.1. December 13, 2026 — NR60P FOURWAY versus NR61A DIRECT VRAM
+
+The original paired diagnostic reports were reviewed. The profiler records accumulated CP0 Count ticks, converted here using the nominal NTSC rate of 46,875,000 ticks/s. Both builds reached 4,800 logic and 4,800 rendered frames; the first 3,600 form the general window and the final 1,200 form the late-demo window. Ares was used; these are not manual gameplay tests or physical hardware measurements.
+
+Both builds reported 8 MiB memory, full-frame rendering, four cache ways and a 32-frame retention setting. The NR61A experiment bypasses selected compatibility-layer graphics memory operations. The comparison covers one reported paired run, not a statistical sample.
+
+| Metric | NR60P FOURWAY (reference) | NR61A DIRECT VRAM (experiment) |
+|---|---:|---:|
+| General logic/video FPS | 53.460 | 53.486 |
+| Late-demo logic/video FPS | 37.726 | 37.687 |
+| Whole-run logic/video FPS | 48.413 | 48.412 |
+| General frame time | 18.7054 ms | 18.6963 ms |
+| Late-demo frame time | 26.5068 ms | 26.5343 ms |
+| Late-demo total CPU | 12.1526 ms | 12.2148 ms |
+| Late-demo native CPU | 10.0197 ms | 10.0970 ms |
+| Late-demo interpreter | 0.7832 ms | 0.7824 ms |
+| Late-demo graphics preparation | 12.70146 ms | 12.70247 ms |
+| Late-demo display | 0.6809 ms | 0.6447 ms |
+| Late-demo DMA | 0.1925 ms | 0.1923 ms |
+| Worst 120-frame window | 24.155 FPS | 24.224 FPS |
+| Worst window start frame | 121 | 121 |
+
+The profiler derives graphics preparation by subtracting DMA, RDP wait and display timing from the video category. The late-demo native CPU and preparation categories together account for approximately 85.7% of the NR60P frame-time budget, assuming non-overlapping timing categories. The interpreter accounts for approximately 3.0%; eliminating that measured cost alone would not reach the target.
+
+At approximately 59.19 FPS, the nominal budget is 16.90 ms. The NR60P late-demo frame time exceeds that budget by about 9.61 ms (36.3% reduction required). This is a theoretical budget, not a predicted optimization result.
+
+**Integrity and telemetry caveats:** the intermediate graphics-state hash matched between builds. The final hashes read through the debugger differed; data-cache coherence was not established. Neither build displayed its final on-screen report, and both returned the same candidate exit-function address in the debugger. The precise failure cause is unconfirmed. The debugger also returned an active profiler flag and zero DMA hit/miss counts despite completed frame counters; these fields are not accepted as reliable end-state readings. No final equivalence claim is made.
+
+**Decision:** the late-demo throughput change is approximately -0.10%, with no meaningful improvement demonstrated. Preserve NR60P as the next research reference; retain NR61A as an unaccepted experiment. Restore a trustworthy benchmark reporting path and validate cache-coherent state before accepting a new baseline.
+
+### 7.2. Intermediate Cache Research
+
+NR60N TWOWAY reported 52.8 general and 37.7 late-demo video FPS in full-frame mode. Later retention and four-way cache experiments evaluated reuse versus memory occupancy. NR60P achieved 53.46 and 37.73 FPS respectively. These descriptive results do not isolate associativity, retention, memory capacity or code-layout effects; repeated controlled experiments are still required.
+
 ## 8. Descriptive Performance Comparison
 
 | Metric | NR49B | NR60M | Observed Change |
@@ -280,6 +314,6 @@ All contributions must comply with the project's [Publication and Intellectual P
 
 **Maintainer:** Giovane Benetti
 
-**Document version:** 1.0
+**Document version:** 1.1
 
 **Last updated:** December 13, 2026

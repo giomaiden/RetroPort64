@@ -195,42 +195,36 @@ The NR60M configuration represents an important experimental milestone in full-f
 
 Differences in rendering configuration prevent these results from being treated as a strictly controlled comparison with earlier milestones.
 
+### 11.1. NR60P — Multi-Way Persistent Cache
+
+The NR60P full-frame reference reports 8 MiB target memory, four cache ways and a 32-frame retention configuration. The late-demo preparation cost decreased descriptively from 14.95 ms in NR60M to 12.701 ms in NR60P. Cache capacity, associativity, retention and other implementation differences must be isolated before assigning causal gains.
+
 ## 12. Current Graphics Bottleneck
 
-The reported NR60M high-complexity workload indicates that graphics preparation represents a substantial portion of total frame processing time.
-
-| Component | Time | Share |
+| Component (NR60P late demo) | Time | Estimated share |
 |---|---:|---:|
-| Native CPU execution | 10.00 ms | 34.7% |
-| Graphics preparation | 14.95 ms | 51.8% |
-| Remaining measured time | 3.89 ms | 13.5% |
-| Total | 28.84 ms | 100% |
+| Native CPU execution | 10.020 ms | 37.8% |
+| Graphics preparation | 12.701 ms | 47.9% |
+| Interpreter | 0.783 ms | 3.0% |
+| Residual (calculated) | 3.002 ms | 11.3% |
+| Total | 26.507 ms | 100% |
 
-The remaining measured time is calculated from the reported total.
-
-These percentages describe a provisional timing breakdown and assume that the reported measurement categories are additive and do not overlap.
-
-Graphics preparation is therefore a major candidate for further investigation and optimization.
+The breakdown assumes non-overlapping timing categories. The residual is calculated, not a separately measured component. The NR61A isolated graphics-memory write bypass showed no meaningful improvement and remains unaccepted.
 
 ## 13. Real-Time Rendering Budget
 
-Sustained rendering at 60 FPS requires a frame processing budget of approximately 16.67 milliseconds.
+Approximately 59.19 FPS implies a nominal 16.90 ms budget. Removing about 9.61 ms (36.3%) from the measured NR60P late-demo frame time would reach that theoretical budget.
 
-The current high-complexity experimental measurement of 28.84 milliseconds indicates that approximately 12.17 milliseconds must be removed from the measured frame processing time to reach this budget.
+Planned experiments, not implemented achievements:
 
-This corresponds to an approximate 42.2% reduction.
+- Persist decoded sprite descriptors and track changed fields; preserve ordering, palette and animation semantics.
+- Separate position-only updates from texture invalidation where safe.
+- Batch suitable sprite and texture preparation operations on the RSP.
+- Evaluate RDP command batching and direct native rendering paths.
+- Measure CPU/RSP/RDP overlap and synchronization costs without adding a runtime pacing layer.
+- Validate coherent graphics state and restore final benchmark reporting before accepting a new configuration.
 
-Potential research directions include:
-
-- Reducing redundant graphics preparation.
-- Improving cache hit ratios.
-- Optimizing texture preparation.
-- Reducing rendering command overhead.
-- Improving memory transfer scheduling.
-- Reducing CPU workload.
-- Investigating parallel processing opportunities.
-
-These directions represent research hypotheses rather than confirmed performance improvements.
+The research continues to prioritize full-frame rendering and the previously accepted audio behavior. No physical hardware results or manually controlled gameplay gains are established by the paired benchmark.
 
 ## 14. Visual Consistency
 
@@ -300,6 +294,6 @@ All contributions must comply with the [Publication and Intellectual Property Po
 
 **Maintainer:** Giovane Benetti
 
-**Document version:** 1.0
+**Document version:** 1.1
 
 **Last updated:** December 13, 2026

@@ -156,6 +156,18 @@ Initial repository objectives:
 - Share independently developed research.
 - Support future technical collaboration.
 
+### 9.1. NR60N–NR60P — Persistent Cache Research
+
+The full-frame research line evaluated multi-way persistent texture caching and longer resource retention. NR60N TWOWAY reported 52.8 general and 37.7 late-demo video FPS. The NR60P FOURWAY reference uses four cache ways, 32-frame retention and 8 MiB target memory. In the December 13 paired diagnostic run, it achieved 53.460 general FPS, 37.726 late-demo FPS and 48.413 FPS across all 4,800 frames, with all frames rendered. Late-demo preparation cost was 12.701 ms versus the earlier NR60M report of 14.95 ms.
+
+These are emulator-based descriptive observations across configurations. They do not establish isolated cache gains, complete behavioral equivalence or physical hardware performance.
+
+### 9.2. NR61A — Compatibility-Layer Bypass Experiment
+
+An experimental direct graphics memory write path was evaluated against NR60P. It completed the test with full-frame rendering but produced no meaningful speedup (37.687 late-demo FPS). An intermediate graphics-state hash matched while final debugger-read hashes differed, with cache coherence unresolved. A missing final benchmark display was observed in both configurations; the precise cause remains open.
+
+Decision: retain NR61A as an unaccepted experiment, preserve NR60P as the comparison reference, and focus subsequent experiments on complete graphics preparation stages rather than isolated memory writes. See the [paired performance report](../benchmarks/PERFORMANCE_RESULTS.md#71-december-13-2026--nr60p-fourway-versus-nr61a-direct-vram).
+
 ## 10. Engineering Principles
 
 The project follows these principles:

@@ -36,28 +36,39 @@ Its primary objective is to explore how modern software engineering methodologie
 
 ## Experimental Performance
 
-### Latest Documented Research Baseline — NR60M
+### Latest Documented Performance Reference — NR60P FOURWAY
 
-| Performance Indicator | Reported Result |
+Updated December 13, 2026. Full-frame rendering, 8 MiB target memory, measured in Ares.
+
+| Performance indicator | Reported result |
 |---|---:|
-| Overall video throughput | 52.2 FPS |
-| High-complexity video throughput | 34.6 FPS |
-| Native CPU execution in high-complexity workload | 10.00 ms |
-| Graphics preparation in high-complexity workload | 14.95 ms |
-| High-complexity frame processing time | 28.84 ms |
-| Target frame rate | 60 FPS |
-| Target frame processing budget | 16.67 ms |
+| General video throughput (frames 1–3600) | 53.460 FPS |
+| High-complexity late demo (frames 3601–4800) | 37.726 FPS |
+| Whole 4,800-frame throughput | 48.413 FPS |
+| Native CPU time in late demo | 10.020 ms |
+| Graphics preparation in late demo | 12.701 ms |
+| Late-demo frame processing time | 26.507 ms |
+| Target cadence | Approximately 59.19 FPS |
+| Target frame processing budget | Approximately 16.90 ms |
 
 ### Experimental Evolution
 
-| Video Throughput | NR49B | NR60M | Observed Change |
+| Full-frame workload | NR60M | NR60P | Observed change |
 |---|---:|---:|---:|
-| Overall | 37.8 FPS | 52.2 FPS | +38.1% |
-| High-complexity workload | 20.2 FPS | 34.6 FPS | +71.3% |
+| General video FPS | 52.2 | 53.46 | +2.4% |
+| High-complexity video FPS | 34.6 | 37.73 | +9.0% |
+| High-complexity graphics preparation | 14.95 ms | 12.70 ms | -15.0% |
+| High-complexity frame time | 28.84 ms | 26.51 ms | -8.1% |
 
-These measurements represent preliminary experimental observations.
+These are descriptive comparisons across configurations, not isolated optimization gains. Earlier NR49B used partial rendering (37.8 general video FPS; 20.2 high-complexity video FPS) and is not directly equivalent.
 
-The compared development versions use different rendering configurations. The reported changes do not establish isolated optimization gains or independently verified physical hardware performance.
+### NR61A — Direct Graphics Memory Access Experiment
+
+A targeted compatibility-layer bypass completed the 4,800-frame test but produced no meaningful throughput improvement (37.687 versus 37.726 late-demo FPS). The intermediate graphics-state hash matched; final debugger-read hashes differed, with cache coherency unresolved. Both builds also failed to display the final on-screen benchmark report. Measurements were recovered through debugger telemetry.
+
+NR61A is retained as an unaccepted experiment; NR60P remains the performance reference for the next research step. The next focus is persistent native sprite descriptors, reduced redundant preparation and batched hardware-assisted processing.
+
+See [Performance Results](benchmarks/PERFORMANCE_RESULTS.md) for methodology and limitations. These are emulator measurements, not manually controlled gameplay or verified physical hardware performance.
 
 ## Research Architecture
 

@@ -121,7 +121,7 @@ The research evaluates:
 - Memory transfer overhead.
 - Cache hit and miss behavior.
 
-### Current Experimental Configuration
+### Historical NR60M Experimental Configuration
 
 | Parameter | Configuration |
 |---|---:|
@@ -133,6 +133,24 @@ The research evaluates:
 These values describe the reported NR60M experimental baseline.
 
 They are not a universal hardware requirement or a complete memory allocation map.
+
+### NR60P and NR61 Research Direction
+
+NR60P is the latest measured performance reference: 8 MiB target memory, full-frame rendering, four cache ways and 32-frame retention. The isolated NR61A memory-write bypass was not accepted because no meaningful performance gain was shown and final graphics-state equivalence was unresolved.
+
+The proposed direction is a specialized native graphics interface that reduces unnecessary compatibility work while retaining required state and timing semantics. The CPU should manage logic and state changes, the RSP should handle suitable batched preparation, the RDP should execute rendering commands, and RDRAM should provide shared storage. Compatibility paths remain available for operations not yet validated. This is a proposed architecture, not a completed replacement.
+
+```mermaid
+flowchart TD
+    A[Native execution] --> B[Specialized graphics interface]
+    B --> C[Persistent descriptors in RDRAM]
+    C --> D[RSP batched preparation]
+    D --> E[RDP rendering]
+    B --> F[Required compatibility semantics]
+    F --> C
+```
+
+The acceptance process requires cache-coherent state checks, frame-throughput comparisons and eventual physical hardware validation.
 
 ## 8. Audio Architecture
 
@@ -243,6 +261,6 @@ Active experimental research. The architecture described here is conceptual and 
 
 **Maintainer:** Giovane Benetti
 
-**Document version:** 1.0.1
+**Document version:** 1.1
 
 **Last updated:** December 13, 2026
