@@ -199,32 +199,26 @@ Differences in rendering configuration prevent these results from being treated 
 
 The NR60P full-frame reference reports 8 MiB target memory, four cache ways and a 32-frame retention configuration. The late-demo preparation cost decreased descriptively from 14.95 ms in NR60M to 12.701 ms in NR60P. Cache capacity, associativity, retention and other implementation differences must be isolated before assigning causal gains.
 
+### 11.2. NR61B and NR61C — Expanded Native Composition
+
+NR61B extended tile inversion handling in the RSP and improved allocation. NR61C uses mixed-palette segmentation, bitmap allocation and preparation reuse. Cumulative RSP rows increased from 2.40 million in NR60P to 4.09 million in NR61C. The recorded mixed flip/palette fallback count reached zero in this workload, but 15,430 unsupported and 29,860 nonprepaid fallbacks remain. These are diagnostic counters, not isolated timings.
+
 ## 12. Current Graphics Bottleneck
 
-| Component (NR60P late demo) | Time | Estimated share |
+| Component (NR61C late demo) | Time | Estimated share |
 |---|---:|---:|
-| Native CPU execution | 10.020 ms | 37.8% |
-| Graphics preparation | 12.701 ms | 47.9% |
-| Interpreter | 0.783 ms | 3.0% |
-| Residual (calculated) | 3.002 ms | 11.3% |
-| Total | 26.507 ms | 100% |
+| Native CPU | 9.986 ms | 41.2% |
+| Graphics preparation | 10.481 ms | 43.3% |
+| Residual (calculated) | 3.763 ms | 15.5% |
+| Total | 24.230 ms | 100% |
 
-The breakdown assumes non-overlapping timing categories. The residual is calculated, not a separately measured component. The NR61A isolated graphics-memory write bypass showed no meaningful improvement and remains unaccepted.
+Assumes non-overlapping timing categories. The late-demo graphics preparation cost is approximately 17.5% lower than NR60P, while native CPU time is similar. NR61C has 81 reported pin conflicts (32 in NR61B), and peak persistent cache occupancy increased to 3,294 of 4,096 pages. The worst-window throughput regressed; investigate before attributing causes.
 
 ## 13. Real-Time Rendering Budget
 
-Approximately 59.19 FPS implies a nominal 16.90 ms budget. Removing about 9.61 ms (36.3%) from the measured NR60P late-demo frame time would reach that theoretical budget.
+The immediate 45 FPS target implies 22.22 ms per frame, requiring approximately 2.01 ms less than the measured NR61C late-demo time. The long-term 59.19 FPS cadence implies approximately 16.90 ms per frame.
 
-Planned experiments, not implemented achievements:
-
-- Persist decoded sprite descriptors and track changed fields; preserve ordering, palette and animation semantics.
-- Separate position-only updates from texture invalidation where safe.
-- Batch suitable sprite and texture preparation operations on the RSP.
-- Evaluate RDP command batching and direct native rendering paths.
-- Measure CPU/RSP/RDP overlap and synchronization costs without adding a runtime pacing layer.
-- Validate coherent graphics state and restore final benchmark reporting before accepting a new configuration.
-
-The research continues to prioritize full-frame rendering and the previously accepted audio behavior. No physical hardware results or manually controlled gameplay gains are established by the paired benchmark.
+Next experiments: horizontal zoom in the RSP, safe handling of nonprepaid columns, reduction of redundant descriptor work, pin and cache lifetime analysis, and reliable heavy-workload comparisons. Preserve full-frame rendering, successful benchmark presentation and the accepted audio behavior. These are proposed research directions, not completed features.
 
 ## 14. Visual Consistency
 
@@ -294,6 +288,6 @@ All contributions must comply with the [Publication and Intellectual Property Po
 
 **Maintainer:** Giovane Benetti
 
-**Document version:** 1.1
+**Document version:** 1.2
 
 **Last updated:** December 13, 2026

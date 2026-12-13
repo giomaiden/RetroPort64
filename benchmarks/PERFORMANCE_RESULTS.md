@@ -151,6 +151,40 @@ At approximately 59.19 FPS, the nominal budget is 16.90 ms. The NR60P late-demo 
 
 NR60N TWOWAY reported 52.8 general and 37.7 late-demo video FPS in full-frame mode. Later retention and four-way cache experiments evaluated reuse versus memory occupancy. NR60P achieved 53.46 and 37.73 FPS respectively. These descriptive results do not isolate associativity, retention, memory capacity or code-layout effects; repeated controlled experiments are still required.
 
+### 7.3. December 13, 2026 — NR61B and NR61C: Native Graphics Progress
+
+Reported Ares telemetry, nominal NTSC Count conversion, original demonstration, full-frame rendering, 8 MiB, four cache ways, age 32. Each configuration completed 4,800 rendered frames. These are individual reported runs, not a statistical sample.
+
+| Metric | NR60P | NR61B RSP FLIP | NR61C NATIVE CACHE |
+|---|---:|---:|---:|
+| General FPS | 53.460 | 53.692 | 53.351 |
+| Late-demo FPS | 37.726 | 39.029 | 41.271 |
+| Whole-run FPS | 48.413 | 49.082 | 49.713 |
+| Late-demo frame time (ms) | 26.5068 | 25.6221 | 24.2299 |
+| Late-demo native CPU (ms) | 10.0197 | 10.0395 | 9.9861 |
+| Late-demo graphics preparation (ms) | 12.70146 | 11.86134 | 10.48105 |
+| Worst 120-frame window (FPS) | 24.155 | 24.153 | 22.561 |
+| On-screen report | Missing | Missing | Presented |
+
+NR61C improves late-demo FPS by approximately 5.74% relative to NR61B and 9.40% relative to NR60P. Its preparation cost is approximately 17.5% lower than NR60P. The worst window regresses about 6.6% relative to NR61B, and general FPS declines about 0.6%. The 45 FPS target requires approximately 2.01 ms less late-demo time (8.3%), assuming an equivalent workload.
+
+| Cumulative graphics counter | NR60P | NR61B | NR61C |
+|---|---:|---:|---:|
+| RSP jobs | 31,532 | 40,932 | 45,634 |
+| RSP rows | 2,397,502 | 3,040,745 | 4,093,201 |
+| RSP source tiles | 119,081 | 154,405 | 208,796 |
+| Mixed flip/palette fallback counter | 14,102 | 4,702 | 0 |
+| Unsupported counter | 15,430 | 15,430 | 15,430 |
+| Nonprepaid fallback counter | 29,860 | 29,860 | 29,860 |
+| Pin conflicts | 32 | 32 | 81 |
+| Peak persistent cache pages | 3,047 | 3,082 | 3,294 |
+
+The NR61C report records 4,702 mixed-palette jobs, 4,644 horizontal-zoom rejections, zero mixed-span overflows and 18,387 bitmap allocations. Counters cover the whole benchmark and are not timings or necessarily disjoint categories. Debugger-read cache coherence remains a limitation. Multiple optimizations changed together, so individual contributions to throughput cannot be isolated.
+
+The NR61C report status is 3 (presented), profiler active flag is 0, and its two CPU-calculated graphics-state hashes match the recorded NR60M checkpoints. These checks do not establish frame-by-frame visual or behavioral equivalence. The slowest-window start symbol was optimized out; the duration metric remains available.
+
+Next: investigate horizontal zoom, nonprepaid fallback and pin conflicts; measure worst-window consistency; verify heavier workloads separately; preserve the successful reporting path. NR61B is the explicitly approved development baseline; NR61C is the latest measured candidate.
+
 ## 8. Descriptive Performance Comparison
 
 | Metric | NR49B | NR60M | Observed Change |
@@ -314,6 +348,6 @@ All contributions must comply with the project's [Publication and Intellectual P
 
 **Maintainer:** Giovane Benetti
 
-**Document version:** 1.1
+**Document version:** 1.2
 
 **Last updated:** December 13, 2026

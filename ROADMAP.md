@@ -88,7 +88,7 @@ The research prioritizes sustained video rendering throughput under computationa
 | Milestone | Frame Budget | Status |
 |---|---:|---|
 | 30 FPS | 33.33 ms | Preliminary benchmark achieved |
-| 40 FPS | 25.00 ms | Target |
+| 40 FPS | 25.00 ms | Late-demo average achieved in NR61C; sustained minimum not established |
 | 45 FPS | 22.22 ms | Target |
 | 50 FPS | 20.00 ms | Target |
 | 55 FPS | 18.18 ms | Target |
@@ -96,22 +96,22 @@ The research prioritizes sustained video rendering throughput under computationa
 
 ### Current Experimental Reference — December 13, 2026
 
-NR60P FOURWAY reported 53.460 general video FPS, 37.726 late-demo FPS and 26.507 ms per late-demo frame. All 4,800 frames were rendered in Ares. The precise research target cadence is approximately 59.19 FPS (16.90 ms per frame); the table above uses rounded milestones.
-
-NR61A DIRECT VRAM is an unaccepted experiment: no meaningful speedup, unresolved final graphics-state hash discrepancy, and a benchmark display issue also present in NR60P. Preserve the reference and prioritize evidence-driven changes.
+NR61B is the last explicitly accepted baseline. NR61C is the latest measured candidate: 53.351 general FPS, 41.271 late-demo FPS, 24.230 ms per late-demo frame. All 4,800 frames rendered. The final report was presented and the two graphics-state checkpoint hashes matched recorded NR60M values. Worst-window throughput decreased to 22.561 FPS.
 
 ### Immediate next milestones — NR61 native graphics research
 
-- [ ] Restore reliable on-screen benchmark reporting and verify cache-coherent telemetry.
-- [ ] Profile manually controlled gameplay separately from the deterministic late demo.
-- [ ] Identify expensive complete graphics preparation routines and redundant state decoding.
-- [ ] Prototype persistent native sprite descriptors and change tracking.
-- [ ] Evaluate batched RSP preparation and RDP command generation.
-- [ ] Measure parallel hardware utilization and memory costs.
-- [ ] Preserve full-frame rendering and previously accepted audio behavior, without introducing additional pacing in the performance-test path.
-- [ ] Validate each candidate against the reference before acceptance.
+- [x] Restore on-screen benchmark presentation.
+- [x] Exceed 40 FPS on average in the original full-frame late-demo workload.
+- [x] Extend RSP flip and mixed-palette processing.
+- [ ] Reach 45 FPS average in that workload and improve worst-window consistency.
+- [ ] Investigate horizontal zoom rejections, nonprepaid fallback and pin conflicts.
+- [ ] Reduce redundant descriptor processing and evaluate safe batched rendering.
+- [ ] Identify and validate alternative heavy demonstration scenes; alternate stress workloads only after identification.
+- [ ] Profile manually controlled gameplay separately.
+- [ ] Preserve full-frame rendering and accepted audio behavior without new pacing in the benchmark.
+- [ ] Validate on physical hardware.
 
-These are planned experiments, not implemented features. Physical hardware validation is pending.
+Produce one benchmark variant per iteration; playable variants are on request. Maintain comparable workloads when quantifying gains. The long-term target remains approximately 59.19 FPS. NR61A remains unaccepted; full equivalence and repeatability are open.
 
 ## 6. Phase 4 — Physical Hardware Validation
 
@@ -242,6 +242,6 @@ No completion dates or performance guarantees are established.
 
 **Maintainer:** Giovane Benetti
 
-**Document version:** 1.1
+**Document version:** 1.2
 
 **Last updated:** December 13, 2026

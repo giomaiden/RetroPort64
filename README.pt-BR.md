@@ -51,22 +51,21 @@ As prioridades atuais são a otimização da execução nativa, aceleração gr�
 
 ## Atualização de pesquisa — 13 de dezembro de 2026
 
-A NR60P FOURWAY passa a ser a referência de desempenho documentada. A configuração utiliza 8 MiB de memória e renderização integral, sem descarte de quadros.
+A NR61C NATIVE CACHE ultrapassou 40 FPS na média da demonstração final. Todos os 4.800 quadros foram renderizados no Ares, com 8 MiB de memória.
 
-| Indicador | NR60M | NR60P |
-|---|---:|---:|
-| FPS de vídeo geral (primeiros 3.600 quadros) | 52,2 | 53,46 |
-| FPS de vídeo na demonstração de alta complexidade | 34,6 | 37,73 |
-| Preparação gráfica nessa demonstração | 14,95 ms | 12,70 ms |
-| Tempo por quadro nessa demonstração | 28,84 ms | 26,51 ms |
+| Indicador | NR60P | NR61B | NR61C |
+|---|---:|---:|---:|
+| FPS geral (1–3.600) | 53,46 | 53,69 | 53,35 |
+| FPS na demonstração final (3.601–4.800) | 37,73 | 39,03 | **41,27** |
+| Preparação gráfica na demonstração final | 12,70 ms | 11,86 ms | 10,48 ms |
+| Tempo por quadro na demonstração final | 26,51 ms | 25,62 ms | 24,23 ms |
+| Pior janela de 120 quadros | 24,16 FPS | 24,15 FPS | 22,56 FPS |
 
-Na NR60P, os 4.800 quadros lógicos foram renderizados, com vazão agregada de 48,413 FPS. A meta de cadência é aproximadamente 59,19 FPS (16,90 ms por quadro).
+A NR61B ampliou o compositor RSP para inversões de tiles; a NR61C ampliou o processamento por paletas e otimizou operações de cache. A tela final do benchmark voltou a funcionar, e os dois hashes calculados pela CPU coincidem com os checkpoints registrados da NR60M. Isso não comprova equivalência integral. A pior janela e o FPS geral regrediram em relação à NR61B.
 
-O experimento NR61A, de acesso direto à memória gráfica, apresentou 37,687 FPS na demonstração final, sem melhoria relevante frente à NR60P. O hash intermediário coincidiu, mas os hashes finais lidos pelo depurador divergiram; a coerência do cache ainda não foi confirmada. O relatório visual do benchmark não apareceu em nenhuma das duas versões, e as métricas foram recuperadas por telemetria.
+A NR61B é a última base explicitamente aprovada; a NR61C é a candidata mais recente. A NR61A permanece um experimento não aprovado. A meta imediata é 45 FPS na média da demonstração final; a meta de longo prazo é 59,19 FPS. Os cenários alternativos, as partidas manuais e o hardware físico ainda precisam ser avaliados.
 
-A NR61A permanece como experimento não aprovado. A próxima prioridade é reduzir o custo de preparação gráfica por meio de descritores nativos persistentes, processamento em lotes e melhor distribuição de trabalho entre CPU, RSP e RDP. A validação em partidas manuais e no hardware físico continua pendente.
-
-Consulte os [resultados detalhados](benchmarks/PERFORMANCE_RESULTS.md) e o [roadmap](ROADMAP.md). Os testes foram executados no Ares; as comparações entre configurações não isolam o ganho de uma única otimização.
+Consulte os [resultados detalhados](benchmarks/PERFORMANCE_RESULTS.md) e o [roadmap](ROADMAP.md).
 
 ## Metodologia de Desenvolvimento
 

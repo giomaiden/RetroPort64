@@ -168,6 +168,14 @@ An experimental direct graphics memory write path was evaluated against NR60P. I
 
 Decision: retain NR61A as an unaccepted experiment, preserve NR60P as the comparison reference, and focus subsequent experiments on complete graphics preparation stages rather than isolated memory writes. See the [paired performance report](../benchmarks/PERFORMANCE_RESULTS.md#71-december-13-2026--nr60p-fourway-versus-nr61a-direct-vram).
 
+### 9.3. NR61B and NR61C — Full-Frame Graphics Milestone
+
+NR61B expanded RSP flip handling and improved cache allocation. The measured late-demo rate reached 39.029 FPS, with 11.861 ms graphics preparation. The maintainer selected NR61B as the development baseline.
+
+NR61C introduced mixed-palette processing, bitmap allocation and preparation optimizations, plus an on-screen report using the existing framebuffer. It reached 41.271 late-demo FPS with 10.481 ms preparation. All 4,800 frames rendered; the two CPU-calculated graphics-state checkpoint hashes match the earlier NR60M values. The benchmark report was successfully presented. The worst 120-frame rate decreased to 22.561 FPS and general throughput fell slightly, so further regression investigation is needed.
+
+NR61C is the latest measured candidate, not a claim of full behavioral equivalence. The next target is 45 FPS during the same late-demo workload, with separate heavier-scene and manual gameplay tests planned. See [performance results](../benchmarks/PERFORMANCE_RESULTS.md).
+
 ## 10. Engineering Principles
 
 The project follows these principles:

@@ -164,6 +164,10 @@ NR61A's selected direct memory-write bypass produced 10.0970 ms native CPU time 
 
 The current target cadence is approximately 59.19 FPS (16.90 ms per frame). From the NR60P late-demo result of 26.5068 ms, approximately 9.61 ms must be removed (36.3%), assuming an equivalent workload. This is a theoretical budget, not a guaranteed speedup. Measurements are from Ares, with physical hardware and manually controlled gameplay validation pending.
 
+### NR61B–NR61C follow-up
+
+The latest NR61C late-demo measurement is 9.986 ms native CPU, 10.481 ms graphics preparation and 24.230 ms total. Native CPU plus preparation account for about 84.5% assuming non-overlapping categories. The immediate 45 FPS average target requires about 2.01 ms less frame time. The majority of the observed improvement since NR60P is associated with preparation rather than native CPU timing; individual optimization effects are not isolated. Worst-window throughput declined, so consistency must be measured separately.
+
 ## 12. Regression Prevention
 
 Experimental optimizations should be compared with an established development baseline using equivalent workloads. Acceptance criteria include successful compilation, stable execution, measured performance, acceptable memory consumption and no detected regressions in tested workloads.
@@ -197,6 +201,6 @@ All contributions must comply with the [Publication and Intellectual Property Po
 
 **Maintainer:** Giovane Benetti
 
-**Document version:** 1.1
+**Document version:** 1.2
 
 **Last updated:** December 13, 2026

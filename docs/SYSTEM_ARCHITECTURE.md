@@ -136,7 +136,7 @@ They are not a universal hardware requirement or a complete memory allocation ma
 
 ### NR60P and NR61 Research Direction
 
-NR60P is the latest measured performance reference: 8 MiB target memory, full-frame rendering, four cache ways and 32-frame retention. The isolated NR61A memory-write bypass was not accepted because no meaningful performance gain was shown and final graphics-state equivalence was unresolved.
+NR60P is a historical performance reference: 8 MiB target memory, full-frame rendering, four cache ways and 32-frame retention. The isolated NR61A memory-write bypass was not accepted because no meaningful performance gain was shown and final graphics-state equivalence was unresolved.
 
 The proposed direction is a specialized native graphics interface that reduces unnecessary compatibility work while retaining required state and timing semantics. The CPU should manage logic and state changes, the RSP should handle suitable batched preparation, the RDP should execute rendering commands, and RDRAM should provide shared storage. Compatibility paths remain available for operations not yet validated. This is a proposed architecture, not a completed replacement.
 
@@ -151,6 +151,8 @@ flowchart TD
 ```
 
 The acceptance process requires cache-coherent state checks, frame-throughput comparisons and eventual physical hardware validation.
+
+NR61B and NR61C extend the existing composition path with tile-flip handling, mixed-palette segmentation and cache allocation improvements. NR61C achieved 41.271 FPS on average in the original late-demo workload and restored the benchmark display through the existing framebuffer. This is the latest measured candidate; NR61B remains the explicitly accepted baseline. Horizontal zoom and nonprepaid paths remain candidates for further research, and complete native replacement is not established.
 
 ## 8. Audio Architecture
 
@@ -261,6 +263,6 @@ Active experimental research. The architecture described here is conceptual and 
 
 **Maintainer:** Giovane Benetti
 
-**Document version:** 1.1
+**Document version:** 1.2
 
 **Last updated:** December 13, 2026
