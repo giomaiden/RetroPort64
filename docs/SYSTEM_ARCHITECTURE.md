@@ -210,4 +210,39 @@ flowchart TD
     D --> E[Compile and Test]
     E --> F[Compare Benchmark Results]
     F --> G{Acceptance Criteria Met?}
-    G -->|Yes| H[Preserve Validated
+    G -->|Yes| H[Preserve Accepted Baseline]
+    G -->|No| I[Reject or Revise Experiment]
+    I --> C
+    H --> A
+```
+
+The development cycle prioritizes measurable improvements, reproducibility and regression prevention.
+
+## 13. Current Architectural Challenges
+
+- Reduce graphics preparation overhead.
+- Increase native execution efficiency.
+- Reduce compatibility layer dependency.
+- Improve memory transfer efficiency.
+- Preserve audiovisual synchronization.
+- Establish independent behavioral validation and physical hardware testing.
+
+## 14. Intellectual Property and Publication Scope
+
+This document describes conceptual engineering approaches and reported experimental configurations. It does not provide proprietary binaries, translated commercial instructions, extracted assets or proprietary hardware documentation.
+
+All contributions must comply with the [Publication and Intellectual Property Policy](../PUBLICATION_POLICY.md).
+
+## 15. Research Status
+
+Active experimental research. The architecture described here is conceptual and has not been independently verified against a complete implementation.
+
+---
+
+**Project:** RetroPort64
+
+**Maintainer:** Giovane Benetti
+
+**Document version:** 1.0.1
+
+**Last updated:** December 13, 2026
