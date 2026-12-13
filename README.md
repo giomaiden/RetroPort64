@@ -89,6 +89,7 @@ Conceptual research architecture.
 | [Development Roadmap](ROADMAP.md) | Current objectives and future research |
 | [Publication Policy](PUBLICATION_POLICY.md) | Intellectual property and publication rules |
 | [Portuguese Overview](README.pt-BR.md) | Brazilian Portuguese documentation |
+| [Contribution Guidelines](CONTRIBUTING.md) | Responsible technical collaboration |
 
 ## Engineering Methodology
 
