@@ -37,7 +37,25 @@ Its primary objective is to explore how modern software engineering methodologie
 
 ## Experimental Performance
 
-### Latest Measured Milestone — NR61C NATIVE CACHE
+### Latest measured milestone — December 19, 2026
+
+**50.592 FPS with full audio (NR64D)**; **51.875 FPS with audio disabled (NR64G, diagnostic only)**. The 50 FPS late-demo benchmark target has been exceeded with audio enabled.
+
+| Build | Late-demo FPS |
+|---|---:|
+| NR63D | 42.340 |
+| NR63E | 42.497 |
+| NR63F | 42.811 |
+| NR63G | 43.622 |
+| NR64C | 50.251 |
+| NR64D | 50.592 |
+| NR64F | 50.258 |
+| NR64G AUDIO_OFF | 51.875 |
+| NR64H AUDIOFIX | 47.930 |
+
+NR64D remains the best reported audio-enabled baseline. NR64F and NR64H regressed. NR64C reported 4,800/4,800 rendered frames without frameskip and preserved hashes F72B9047 and 417E38EB. These are reported development benchmark results, not independently verified physical-console or manual gameplay measurements. Sustained 60 FPS remains a goal. See [detailed results](benchmarks/PERFORMANCE_RESULTS.md).
+
+### Historical Milestone — NR61C NATIVE CACHE
 
 December 13, 2026 — Ares, full-frame rendering, 8 MiB target memory.
 
