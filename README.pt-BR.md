@@ -85,6 +85,14 @@ A NR61B é a última base explicitamente aprovada; a NR61C é a candidata mais r
 
 Consulte os [resultados detalhados](benchmarks/PERFORMANCE_RESULTS.md) e o [roadmap](ROADMAP.md).
 
+## Demonstração em vídeo — PlayerNetti Games
+
+Confira a demonstração do projeto KOF94 para N64 no canal PlayerNetti Games.
+
+[![KOF94 N64 — PlayerNetti Games](https://img.youtube.com/vi/fW-5Ddp-Dvw/hqdefault.jpg)](https://www.youtube.com/watch?v=fW-5Ddp-Dvw)
+
+[Assistir no YouTube](https://www.youtube.com/watch?v=fW-5Ddp-Dvw)
+
 ## Metodologia de Desenvolvimento
 
 O projeto utiliza uma abordagem experimental baseada em:
