@@ -2,7 +2,7 @@
 
 ### Latest measured milestone — December 19, 2026
 
-**50.592 FPS with full audio (NR64D)**; **51.875 FPS with audio disabled (NR64G, diagnostic only)**. The 50 FPS late-demo benchmark target has been exceeded with audio enabled.
+**NR64L VRAM is the new KOF94 N64 development baseline.** It set an audio-enabled record of **50.758 FPS** in frames 3,601–4,800 of the original demo, up 0.166 FPS from NR64D.
 
 | Build | Late-demo FPS |
 |---|---:|
@@ -15,8 +15,24 @@
 | NR64F | 50.258 |
 | NR64G AUDIO_OFF | 51.875 |
 | NR64H AUDIOFIX | 47.930 |
+| NR64K IDLE22 | 50.565 |
+| **NR64L VRAM** | **50.758** |
 
-NR64D remains the best reported audio-enabled baseline. NR64F and NR64H regressed. NR64C reported 4,800/4,800 rendered frames without frameskip and preserved hashes F72B9047 and 417E38EB. These are reported development benchmark results, not independently verified physical-console or manual gameplay measurements. Sustained 60 FPS remains a goal. See the historical results below.
+The Ares FULL BENCH run rendered all 4,800 frames at an overall average of 54.286 FPS. The worst window slipped from 25.876 to 25.830 FPS. NR64G's 51.875 FPS came from an audio-disabled diagnostic. Manual gameplay and physical console performance remain unverified.
+
+#### NR64L_VRAM_2_BENCH · Original demo, 8 MiB, audio enabled
+
+| Frames | Video FPS | Frame time | Native CPU | Video preparation |
+|---|---:|---:|---:|---:|
+| 1–3,600 | 55.574 | 17.994 ms | 5.791 ms | 4.179 ms |
+| 3,601–4,800 | 50.758 | 19.701 ms | 8.878 ms | 6.882 ms |
+| 1–4,800 | 54.286 | 18.421 ms | 6.563 ms | 4.855 ms |
+
+The on-screen display truncates the late-demo reading to 50.75 FPS. The report gives 50.757912 FPS. The late-demo average would need to fall by 1.520 ms per frame to reach 55 FPS or 3.035 ms to reach 60 FPS.
+
+NR64L builds on NR64I and specializes 16-bit VRAM register writes and paired 32-bit address/data writes. The late demo recorded 53,058 paired writes. Compared with NR64D, native CPU time fell by 0.091 ms per frame while video preparation stayed within 0.001 ms. This comparison covers multiple revisions and cannot isolate the effect of the VRAM changes.
+
+The two VRAM checkpoints matched earlier runs (`F72B9047` and `417E38EB`). The audio log recorded 159 commands, four music requests and zero invalid pairs. These checks cannot establish visual equivalence or correct music timing. The GDB capture does not guarantee data-cache coherence.
 
 
 [Project Overview](../README.md) | [Development History](../docs/DEVELOPMENT_HISTORY.md) | [System Architecture](../docs/SYSTEM_ARCHITECTURE.md)

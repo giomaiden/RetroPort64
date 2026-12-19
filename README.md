@@ -39,7 +39,7 @@ Its primary objective is to explore how modern software engineering methodologie
 
 ### Latest measured milestone — December 19, 2026
 
-**50.592 FPS with full audio (NR64D)**; **51.875 FPS with audio disabled (NR64G, diagnostic only)**. The 50 FPS late-demo benchmark target has been exceeded with audio enabled.
+**NR64L VRAM is the new KOF94 N64 development baseline.** It set an audio-enabled record of **50.758 FPS** in frames 3,601–4,800 of the original demo, up 0.166 FPS from NR64D.
 
 | Build | Late-demo FPS |
 |---|---:|
@@ -52,8 +52,10 @@ Its primary objective is to explore how modern software engineering methodologie
 | NR64F | 50.258 |
 | NR64G AUDIO_OFF | 51.875 |
 | NR64H AUDIOFIX | 47.930 |
+| NR64K IDLE22 | 50.565 |
+| **NR64L VRAM** | **50.758** |
 
-NR64D remains the best reported audio-enabled baseline. NR64F and NR64H regressed. NR64C reported 4,800/4,800 rendered frames without frameskip and preserved hashes F72B9047 and 417E38EB. These are reported development benchmark results, not independently verified physical-console or manual gameplay measurements. Sustained 60 FPS remains a goal. See [detailed results](benchmarks/PERFORMANCE_RESULTS.md).
+The Ares FULL BENCH run rendered all 4,800 frames at an overall average of 54.286 FPS. The worst window slipped from 25.876 to 25.830 FPS. NR64G's 51.875 FPS came from an audio-disabled diagnostic. Manual gameplay and physical console performance remain unverified. See [detailed results](benchmarks/PERFORMANCE_RESULTS.md).
 
 ### Historical Milestone — NR61C NATIVE CACHE
 
@@ -70,7 +72,7 @@ December 13, 2026 — Ares, full-frame rendering, 8 MiB target memory.
 
 The NR61C experiment renders all 4,800 frames, restores the final on-screen report and reproduces both recorded NR60M graphics-state hashes at the two checkpoints. The late-demo average exceeds 40 FPS for the first time in this full-frame research line, while general throughput and the worst window regress slightly relative to NR61B. The 45 FPS late-demo target remains unmet (22.22 ms budget); the long-term cadence target is approximately 59.19 FPS.
 
-NR61B expanded RSP tile-flip processing and improved allocation; NR61C extends palette segmentation and cache preparation. NR61A remains an unaccepted direct-memory bypass experiment. NR61B is the last explicitly accepted development baseline; NR61C is the latest measured candidate.
+NR61B expanded RSP tile-flip processing and improved allocation; NR61C extends palette segmentation and cache preparation. NR61A remains an unaccepted direct-memory bypass experiment. At that point, NR61B was the accepted baseline and NR61C was the latest candidate.
 
 Relative to NR60M (34.6 late-demo FPS), NR61C's observed late-demo throughput increased by approximately 19.3%. These are descriptive measurements across configurations, not isolated optimization gains. All three recent reports use the original demonstration workload; alternative heavier scenes and manually controlled gameplay remain untested. Physical hardware validation, repeated runs and comprehensive behavioral equivalence remain pending.
 

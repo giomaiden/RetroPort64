@@ -176,6 +176,12 @@ NR61C introduced mixed-palette processing, bitmap allocation and preparation opt
 
 NR61C is the latest measured candidate, not a claim of full behavioral equivalence. The next target is 45 FPS during the same late-demo workload, with separate heavier-scene and manual gameplay tests planned. See [performance results](../benchmarks/PERFORMANCE_RESULTS.md).
 
+### December 19, 2026 — NR64L VRAM
+
+The project adopted NR64L_VRAM_2_BENCH as its development baseline. Building on NR64I's audio changes, NR64L specialized VRAM writes and reached **50.758 FPS with audio** in the final 1,200 frames of the original demo. NR63G had measured 43.622 FPS in that segment. The next target is 55 FPS while improving the worst window and checking music and effects during play.
+
+[Full benchmark and limitations](../benchmarks/PERFORMANCE_RESULTS.md)
+
 ## 10. Engineering Principles
 
 The project follows these principles:
@@ -228,4 +234,4 @@ All future publication must comply with the project's [Publication and Intellect
 
 **Research started:** November 2026
 
-**Last updated:** December 13, 2026
+**Last updated:** December 19, 2026
