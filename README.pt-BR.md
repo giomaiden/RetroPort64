@@ -49,6 +49,24 @@ A iniciativa busca explorar os limites de processamento, renderização gráfica
 
 As prioridades atuais são a otimização da execução nativa, aceleração gráfica, redução do consumo de memória e melhoria da taxa de quadros em tempo real.
 
+## Atualização de pesquisa — 19 de dezembro de 2026
+
+**50,592 FPS com áudio completo (NR64D)**; **51,875 FPS sem áudio (NR64G, teste diagnóstico)**. A meta de 50 FPS na demonstração final foi superada com áudio habilitado.
+
+| Versão | FPS na demonstração final |
+|---|---:|
+| NR63D | 42,340 |
+| NR63E | 42,497 |
+| NR63F | 42,811 |
+| NR63G | 43,622 |
+| NR64C | 50,251 |
+| NR64D | 50,592 |
+| NR64F | 50,258 |
+| NR64G AUDIO_OFF | 51,875 |
+| NR64H AUDIOFIX | 47,930 |
+
+A NR64D permanece a melhor base reportada com áudio. NR64F e NR64H apresentaram regressão. A NR64C registrou 4.800/4.800 quadros renderizados sem frameskip e preservou os hashes F72B9047 e 417E38EB. São resultados reportados de benchmark, sem validação independente em console físico ou partidas manuais. A meta de 60 FPS sustentados permanece. Consulte os [resultados detalhados](benchmarks/PERFORMANCE_RESULTS.md).
+
 ## Atualização de pesquisa — 13 de dezembro de 2026
 
 A NR61C NATIVE CACHE ultrapassou 40 FPS na média da demonstração final. Todos os 4.800 quadros foram renderizados no Ares, com 8 MiB de memória.
