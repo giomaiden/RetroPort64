@@ -76,6 +76,14 @@ Relative to NR60M (34.6 late-demo FPS), NR61C's observed late-demo throughput in
 
 See [Performance Results](benchmarks/PERFORMANCE_RESULTS.md) for detailed measurements and limitations.
 
+## Video demonstration — PlayerNetti Games
+
+Watch the KOF94 for N64 project demonstration on the PlayerNetti Games channel.
+
+[![KOF94 N64 — PlayerNetti Games](https://img.youtube.com/vi/fW-5Ddp-Dvw/hqdefault.jpg)](https://www.youtube.com/watch?v=fW-5Ddp-Dvw)
+
+[Watch on YouTube](https://www.youtube.com/watch?v=fW-5Ddp-Dvw)
+
 ## Research Architecture
 
 ```mermaid
