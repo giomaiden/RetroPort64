@@ -37,9 +37,9 @@ Its primary objective is to explore how modern software engineering methodologie
 
 ## Experimental Performance
 
-### Latest measured milestone — December 19, 2026
+### Latest measured milestone — December 22, 2026
 
-**NR64L VRAM is the new KOF94 N64 development baseline.** It set an audio-enabled record of **50.758 FPS** in frames 3,601–4,800 of the original demo, up 0.166 FPS from NR64D.
+**NR65L ALL reached 55.268 FPS in the fight segment of the original KOF94 demo**, up 0.272 FPS from NR65J LINEFAST across frames 3,601–4,800. This is the first recorded result above 55 FPS in this segment of the audio-enabled FULL BENCH series.
 
 | Build | Late-demo FPS |
 |---|---:|
@@ -53,9 +53,13 @@ Its primary objective is to explore how modern software engineering methodologie
 | NR64G AUDIO_OFF | 51.875 |
 | NR64H AUDIOFIX | 47.930 |
 | NR64K IDLE22 | 50.565 |
-| **NR64L VRAM** | **50.758** |
+| NR64L VRAM | 50.758 |
+| NR65D WRAM16 | 54.699 |
+| NR65J LINEFAST | 54.996 |
+| NR65K SELECT | 54.996 |
+| **NR65L ALL** | **55.268** |
 
-The Ares FULL BENCH run rendered all 4,800 frames at an overall average of 54.286 FPS. The worst window slipped from 25.876 to 25.830 FPS. NR64G's 51.875 FPS came from an audio-disabled diagnostic. Manual gameplay and physical console performance remain unverified. See [detailed results](benchmarks/PERFORMANCE_RESULTS.md).
+Ares rendered all 4,800 frames at **56.006 FPS** overall. The worst window improved from 26.794 to 26.926 FPS. These measurements cover the original demo in the emulator. Performance may vary by stage, and physical console testing remains pending. NR64G was an audio-disabled diagnostic. See [detailed results](benchmarks/PERFORMANCE_RESULTS.md).
 
 ### Historical Milestone — NR61C NATIVE CACHE
 

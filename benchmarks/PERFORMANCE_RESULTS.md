@@ -1,8 +1,8 @@
 # RetroPort64 — Performance Results and Benchmark Methodology
 
-### Latest measured milestone — December 19, 2026
+### Latest measured milestone — December 22, 2026
 
-**NR64L VRAM is the new KOF94 N64 development baseline.** It set an audio-enabled record of **50.758 FPS** in frames 3,601–4,800 of the original demo, up 0.166 FPS from NR64D.
+**NR65L ALL reached 55.268 FPS in the fight segment of the original KOF94 demo**, up 0.272 FPS from NR65J LINEFAST across frames 3,601–4,800. This is the first recorded result above 55 FPS in this segment of the audio-enabled FULL BENCH series.
 
 | Build | Late-demo FPS |
 |---|---:|
@@ -16,9 +16,29 @@
 | NR64G AUDIO_OFF | 51.875 |
 | NR64H AUDIOFIX | 47.930 |
 | NR64K IDLE22 | 50.565 |
-| **NR64L VRAM** | **50.758** |
+| NR64L VRAM | 50.758 |
+| NR65D WRAM16 | 54.699 |
+| NR65J LINEFAST | 54.996 |
+| NR65K SELECT | 54.996 |
+| **NR65L ALL** | **55.268** |
 
-The Ares FULL BENCH run rendered all 4,800 frames at an overall average of 54.286 FPS. The worst window slipped from 25.876 to 25.830 FPS. NR64G's 51.875 FPS came from an audio-disabled diagnostic. Manual gameplay and physical console performance remain unverified.
+Ares rendered all 4,800 frames at **56.006 FPS** overall. The worst window improved from 26.794 to 26.926 FPS. These measurements cover the original demo in the emulator. Performance may vary by stage, and physical console testing remains pending. NR64G was an audio-disabled diagnostic.
+
+#### NR65L_ALL_2_BENCH · Original demo, 8 MiB, audio enabled
+
+| Frames | Video FPS | Frame time | Native CPU | Video preparation |
+|---|---:|---:|---:|---:|
+| 1–3,600 | 56.257 | 17.776 ms | 5.228 ms | 4.074 ms |
+| 3,601–4,800 | 55.268 | 18.094 ms | 7.959 ms | 6.681 ms |
+| 1–4,800 | 56.006 | 17.855 ms | 5.910 ms | 4.726 ms |
+
+The on-screen counter truncates the fight average to 55.26 FPS. The report measured 55.268310 FPS, compared with 54.996055 FPS for NR65J. Frame time fell by 0.090 ms in this segment. Reaching a 60 FPS average would require saving another 1.427 ms per frame.
+
+NR65L ALL builds on NR65J LINEFAST and combines aligned 64-bit FIX comparisons, a direct path for sprite cache hits and shorter calls to native CPU flag helpers. Video preparation dropped by 0.098 ms per frame and native CPU time by 0.010 ms. The combined run cannot isolate the contribution of each change.
+
+Both runs completed 4,800 frames. The checkpoint hashes (`F72B9047` and `417E38EB`), cache and RSP counters, CPU call counts and recorded audio events matched NR65J. Both reports retain the CPU call-count warning against the older NR64O reference. GDB reads may be affected by data-cache coherence. These checks do not establish complete audiovisual equivalence or sustained performance across stages.
+
+### Previous milestone — December 19, 2026
 
 #### NR64L_VRAM_2_BENCH · Original demo, 8 MiB, audio enabled
 

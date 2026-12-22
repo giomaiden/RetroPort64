@@ -49,9 +49,9 @@ A iniciativa busca explorar os limites de processamento, renderização gráfica
 
 As prioridades atuais são a otimização da execução nativa, aceleração gráfica, redução do consumo de memória e melhoria da taxa de quadros em tempo real.
 
-## Atualização de pesquisa — 19 de dezembro de 2026
+## Atualização de pesquisa — 22 de dezembro de 2026
 
-**NR64L VRAM é a nova base de desenvolvimento de KOF94 para N64.** Com áudio ativo, atingiu o recorde de **50,758 FPS** nos quadros 3.601 a 4.800 da demo original, um ganho de 0,166 FPS sobre a NR64D.
+**A NR65L ALL atingiu 55,268 FPS na luta da demo original de KOF94 para N64**, um ganho de 0,272 FPS sobre a NR65J LINEFAST nos quadros 3.601 a 4.800. É o primeiro resultado acima de 55 FPS nesse trecho da série FULL BENCH com áudio.
 
 | Versão | FPS na demonstração final |
 |---|---:|
@@ -65,9 +65,13 @@ As prioridades atuais são a otimização da execução nativa, aceleração gr�
 | NR64G AUDIO_OFF | 51,875 |
 | NR64H AUDIOFIX | 47,930 |
 | NR64K IDLE22 | 50,565 |
-| **NR64L VRAM** | **50,758** |
+| NR64L VRAM | 50,758 |
+| NR65D WRAM16 | 54,699 |
+| NR65J LINEFAST | 54,996 |
+| NR65K SELECT | 54,996 |
+| **NR65L ALL** | **55,268** |
 
-O Ares renderizou os 4.800 quadros do FULL BENCH, com média de 54,286 FPS no teste completo. A pior janela caiu de 25,876 para 25,830 FPS. Os 51,875 FPS da NR64G são de um diagnóstico sem áudio. Ainda falta medir o desempenho em partidas manuais e no console físico. Veja os [resultados detalhados](benchmarks/PERFORMANCE_RESULTS.md).
+O Ares renderizou os 4.800 quadros com média de **56,006 FPS**. A pior janela passou de 26,794 para 26,926 FPS. As medições se referem à demo no emulador. O desempenho pode variar por cenário, e a validação no console físico continua pendente. A NR64G foi um teste sem áudio. Veja os [resultados detalhados](benchmarks/PERFORMANCE_RESULTS.md).
 
 ## Atualização de pesquisa — 13 de dezembro de 2026
 
